@@ -4,7 +4,7 @@
 // =========================================================
 export const SITE_CONFIG = {
   // Link de checkout direto da Kiwify ou Hotmart:
-  checkoutUrl: "https://pay.kiwify.com.br/",
+  checkoutUrl: "https://pay.kiwify.com.br/9SP2f42",
 
   // ID do Meta Pixel (só carrega depois do "Aceitar" no banner de cookies):
   metaPixelId: "",
