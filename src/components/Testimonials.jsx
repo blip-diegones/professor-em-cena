@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MessageSquareQuote, Star, CheckCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config';
+import MobileCarousel from './MobileCarousel';
 
 export default function Testimonials() {
   const reviews = SITE_CONFIG.testimonials || [];
@@ -24,15 +25,15 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <MobileCarousel desktopCols="md:grid-cols-3" hint="Deslize os relatos">
           {reviews.map((rev, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="bg-brand-card p-5 rounded-2xl border border-brand-cardBorder flex flex-col justify-between shadow-md relative"
+              transition={{ duration: 0.5, delay: index * 0.12 }}
+              className="bg-brand-card p-5 rounded-2xl border border-brand-cardBorder flex flex-col justify-between shadow-md relative h-full"
             >
               <div>
                 {/* 5 Estrelas */}
@@ -61,7 +62,7 @@ export default function Testimonials() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </MobileCarousel>
 
       </div>
     </section>

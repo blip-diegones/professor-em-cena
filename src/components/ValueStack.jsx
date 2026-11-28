@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Video, FileText, ClipboardList, PackageCheck } from 'lucide-react';
+import MobileCarousel from './MobileCarousel';
 
 export default function ValueStack() {
   const items = [
@@ -41,15 +42,15 @@ export default function ValueStack() {
           Um kit pedagógico completo para você baixar, imprimir e levar direto para a sua próxima aula.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        <MobileCarousel desktopCols="sm:grid-cols-3" hint="Deslize o pacote">
           {items.map((item, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`bg-brand-card p-5 rounded-2xl border flex flex-col justify-between relative shadow-lg ${
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className={`bg-brand-card p-5 rounded-2xl border flex flex-col justify-between relative shadow-lg h-full text-left ${
                 item.featured ? 'border-brand-gold/50' : 'border-brand-cardBorder'
               }`}
             >
@@ -62,15 +63,15 @@ export default function ValueStack() {
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3">
                   {item.icon}
                 </div>
-                <h3 className="text-white font-bold text-sm sm:text-base mb-1">{item.title}</h3>
-                <p className="text-slate-400 text-xs leading-relaxed">{item.desc}</p>
+                <h3 className="text-white font-bold text-base mb-1.5">{item.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
               </div>
               <div className="mt-4 pt-3 border-t border-brand-cardBorder/60 text-xs text-amber-400 font-bold">
                 Valor Real: {item.value}
               </div>
             </motion.div>
           ))}
-        </div>
+        </MobileCarousel>
 
       </div>
     </section>

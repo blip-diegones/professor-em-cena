@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Smartphone, MicOff, AlertTriangle, BookOpen, Lightbulb } from 'lucide-react';
+import MobileCarousel from './MobileCarousel';
 
 export default function PainPoints() {
   const painItems = [
@@ -42,28 +43,28 @@ export default function PainPoints() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <MobileCarousel desktopCols="sm:grid-cols-2" hint="Deslize os desafios">
           {painItems.map((item, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-brand-card p-5 rounded-2xl border border-brand-cardBorder flex items-start gap-4 hover:border-brand-cardBorder/80 transition-all shadow-sm"
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="bg-brand-card p-5 rounded-2xl border border-brand-cardBorder flex items-start gap-4 hover:border-brand-cardBorder/80 transition-all shadow-sm h-full"
             >
               <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0 border border-white/5">
                 {item.icon}
               </div>
               <div>
-                <h3 className="text-white font-bold text-sm sm:text-base">{item.title}</h3>
+                <h3 className="text-white font-bold text-base">{item.title}</h3>
                 <p className="text-slate-400 text-sm mt-1 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
             </motion.div>
           ))}
-        </div>
+        </MobileCarousel>
 
         {/* Caixa de Virada de Chave */}
         <motion.div
