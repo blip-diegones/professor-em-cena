@@ -7,7 +7,7 @@ export default function ValueStack() {
     {
       icon: <Video className="w-6 h-6 text-amber-400" />,
       title: "Vídeo Aulas Passo a Passo",
-      desc: "Vagner Ralph demonstrando na prática como conduzir cada aquecimento, jogo e improviso com segurança.",
+      desc: "Vagner Ralph demonstrando na prática como conduzir cada aquecimento, dinâmica e jogo teatral com segurança.",
       value: "R$ 97,00"
     },
     {

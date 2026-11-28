@@ -14,8 +14,7 @@ export default function MethodModules() {
         "Formação dinâmica de grupos para quebrar panelinhas",
         "O Exercício do Espelho em duplas (atenção e sincronia)",
         "Dinâmica do 'Bom Dia!' com diferentes intensidades emocionais"
-      ],
-      improviso: "Improviso Final: 'Uma Visita Muito Estranha!'"
+      ]
     },
     {
       badge: "AULA 2",
@@ -27,8 +26,7 @@ export default function MethodModules() {
         "O Jogo da Hipnose em duplas pelo espaço com foco no dedo",
         "Corrida em Câmera Lenta (equilíbrio corporal e humor)",
         "Criação de desequilíbrios físicos convincentes e controlados"
-      ],
-      improviso: "Improviso Final: 'Uma Viagem Espacial e Dialeto de Outro Planeta'"
+      ]
     },
     {
       badge: "AULA 3",
@@ -40,8 +38,7 @@ export default function MethodModules() {
         "Técnica dos 9 Passos da Mímica (abrir, pegar, guardar)",
         "Mímicas em dupla com contagem cronometrada em voz alta",
         "Noção espacial precisa e detalhamento de ações cotidianas"
-      ],
-      improviso: "Improviso Final: 'O Grande Assalto na Festa!'"
+      ]
     },
     {
       badge: "AULA 4",
@@ -54,7 +51,7 @@ export default function MethodModules() {
         "Corrida em Silêncio com olhos fechados e atenção ao som",
         "O Jogo da Embolada (desafio de união e cooperação contra o relógio)"
       ],
-      improviso: "Bônus Incluso: Modelo da Ficha de Registro e Acompanhamento do Professor"
+      highlight: "Bônus Incluso: Modelo da Ficha de Registro e Acompanhamento do Professor"
     }
   ];
 
@@ -109,10 +106,12 @@ export default function MethodModules() {
                     <span>{item}</span>
                   </div>
                 ))}
-                <div className="flex items-center gap-2 sm:col-span-2 text-brand-goldLight font-bold mt-1">
-                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 flex-shrink-0" />
-                  <span>{m.improviso}</span>
-                </div>
+                {m.highlight && (
+                  <div className="flex items-center gap-2 sm:col-span-2 text-brand-goldLight font-bold mt-1">
+                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 flex-shrink-0" />
+                    <span>{m.highlight}</span>
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}
